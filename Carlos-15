@@ -1,0 +1,23 @@
+const SUPABASE_URL = "https://xqkhnrfipuoosbktetfz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2KHzvjXdPrSOI95U4885uw_CnluibqA";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+async function loadLinks() {
+  const { data, error } = await db
+    .from("links")
+    .select("id, title, url")
+    .order("id", { ascending: true });
+
+  const container = document.getElementById("links");
+  if (error) {
+    container.textContent = "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  container.innerHTML = data
+    .map((item) => `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>`)
+    .join("<br>");
+}
+
+loadLinks();
